@@ -1793,7 +1793,8 @@
                    onclick="handleZipClick(event, '${movie.id}', '${safeZipTitle}')"
                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#0e131e] hover:bg-white/[0.06] border border-amber-500/35 hover:border-amber-400 transition group">
                   <div class="min-w-0 flex-1">
-                    <p class="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 uppercase transition truncate">
+                    <p class="text-xs sm:text-sm font-bold text-white leading-tight">${escapeHtml(l.label)}</p>
+
                       ${escapeHtml(grp.title)}
                     </p>
                     <p class="text-[11px] text-slate-400 truncate">${escapeHtml(qBadges)}</p>
@@ -1933,7 +1934,7 @@
             ${c.admin_reply ? `
               <div class="ml-9 p-2.5 rounded-lg bg-emerald-500/[0.07] border border-emerald-500/25 space-y-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Official Admin</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">MULTI MOVIE DOWNLOADER OFFICIAL</span>
                 </div>
                 <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(c.admin_reply)}</p>
               </div>
