@@ -12,7 +12,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #07090e;
       color: #eef2f6;
-      background-image: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.08), transparent 45%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.09), transparent 45%);
     }
     h1, h2, h3, .brand-font {
       font-family: 'Space Grotesk', 'Inter', sans-serif;
@@ -26,8 +26,8 @@
     }
     .movie-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(225, 29, 72, 0.45);
-      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75), 0 0 24px -6px rgba(225, 29, 72, 0.2);
+      border-color: rgba(14, 165, 233, 0.45);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75), 0 0 24px -6px rgba(14, 165, 233, 0.22);
     }
     .movie-card:hover .poster-zoom { transform: scale(1.05); }
     .glass-nav {
@@ -47,17 +47,17 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-rose-600 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-sky-600 selection:text-white">
 
   <!-- Secret Admin Top Bar -->
-  <div id="adminBar" class="hidden bg-rose-950/90 border-b border-rose-500/40 px-4 py-2 text-xs">
+  <div id="adminBar" class="hidden bg-sky-950/90 border-b border-sky-500/40 px-4 py-2 text-xs">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-rose-200 font-semibold">
+      <div class="flex items-center gap-2 text-sky-200 font-semibold">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>Admin Mode Active (2FA Verified)</span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 font-bold text-white transition">
+        <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-bold text-white transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           Add Movie / Series
         </button>
@@ -73,13 +73,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-4">
         <div id="siteLogoTrigger" class="flex items-center gap-3 cursor-pointer shrink-0 select-none" onclick="handleLogoSecretTap(); exitDownloadPage(); resetFilters();">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-600/25 ring-1 ring-white/15">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 via-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-sky-600/25 ring-1 ring-white/15">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
             </svg>
           </div>
           <div class="leading-none">
-            <span class="brand-font font-bold text-lg sm:text-xl tracking-tight text-white">Multi Movie <span class="text-rose-500">Downloader</span></span>
+            <span class="brand-font font-bold text-lg sm:text-xl tracking-tight text-white">Multi Movie <span class="text-sky-500">Downloader</span></span>
             <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-0.5">Direct Cloud Index</span>
           </div>
         </div>
@@ -90,7 +90,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
             <input id="searchInput" type="text" placeholder="Search title, language, year..."
-              class="w-full bg-[#0e131e] border border-white/10 focus:border-rose-500 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition" />
+              class="w-full bg-[#0e131e] border border-white/10 focus:border-sky-500 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition" />
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
           <input id="mobileSearchInput" type="text" placeholder="Search title, language, year..."
-            class="w-full bg-[#0e131e] border border-white/10 focus:border-rose-500 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none" />
+            class="w-full bg-[#0e131e] border border-white/10 focus:border-sky-500 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none" />
         </div>
       </div>
     </div>
@@ -120,12 +120,12 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div class="rounded-2xl bg-[#0d111a]/90 border border-white/[0.08] p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xl">
           <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/20 text-rose-400 text-[11px] font-semibold tracking-wide uppercase">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-400 text-[11px] font-semibold tracking-wide uppercase">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               4K UHD • 1080p • 720p • Multi-Audio Mirrors
             </div>
             <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
-              High-Speed <span class="text-rose-500">Movie & Series</span> Vault
+              High-Speed <span class="text-sky-500">Movie & Series</span> Vault
             </h1>
             <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
               Direct cloud downloads and instant streaming across Bollywood, South Indian, Bengali, Hollywood, Web Series, and Anime releases.
@@ -133,14 +133,14 @@
           </div>
 
           <div class="flex flex-wrap gap-2.5 shrink-0 w-full md:w-auto">
-            <select id="qualityFilter" class="flex-1 md:flex-none bg-[#07090e] border border-white/10 text-slate-200 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-rose-500 cursor-pointer">
+            <select id="qualityFilter" class="flex-1 md:flex-none bg-[#07090e] border border-white/10 text-slate-200 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-sky-500 cursor-pointer">
               <option value="ALL">All Qualities</option>
               <option value="4K">4K UHD</option>
               <option value="1080p">1080p Full HD</option>
               <option value="720p">720p HD</option>
               <option value="480p">480p SD</option>
             </select>
-            <select id="audioFilter" class="flex-1 md:flex-none bg-[#07090e] border border-white/10 text-slate-200 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-rose-500 cursor-pointer">
+            <select id="audioFilter" class="flex-1 md:flex-none bg-[#07090e] border border-white/10 text-slate-200 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-sky-500 cursor-pointer">
               <option value="ALL">All Languages</option>
               <option value="Dual Audio">Dual Audio</option>
               <option value="Multi Audio">Multi Audio</option>
@@ -158,7 +158,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2.5">
-          <span class="w-1 h-5 rounded-full bg-rose-500"></span>
+          <span class="w-1 h-5 rounded-full bg-sky-500"></span>
           <h2 id="sectionHeading" class="text-base sm:text-xl font-bold text-white tracking-tight">Latest Releases</h2>
           <span id="movieCount" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-white/[0.06] text-slate-300 border border-white/[0.06]">0</span>
         </div>
@@ -171,7 +171,7 @@
 
       <div id="emptyState" class="hidden text-center py-20 bg-[#0d111a]/60 rounded-2xl border border-white/[0.06]">
         <p class="text-slate-400 text-sm sm:text-base font-medium">No releases matched your current filter.</p>
-        <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-semibold text-white transition">Reset Filters</button>
+        <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs sm:text-sm font-semibold text-white transition">Reset Filters</button>
       </div>
     </main>
 
@@ -203,7 +203,7 @@
           </span>
           <h1 id="dlPageTitle" class="text-lg sm:text-2xl font-bold text-white leading-snug"></h1>
           <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1 text-xs font-semibold">
-            <span id="dlPageQuality" class="px-3 py-1 rounded-lg bg-rose-600/15 text-rose-400 border border-rose-500/25"></span>
+            <span id="dlPageQuality" class="px-3 py-1 rounded-lg bg-sky-600/15 text-sky-400 border border-sky-500/25"></span>
             <span id="dlPageSize" class="px-3 py-1 rounded-lg bg-white/[0.06] text-slate-200"></span>
             <span id="dlPageAudio" class="px-3 py-1 rounded-lg bg-white/[0.06] text-slate-300"></span>
           </div>
@@ -230,12 +230,12 @@
       <!-- Countdown / Instant Download Action Box -->
       <div class="rounded-2xl bg-[#07090e] border border-white/[0.08] p-6 text-center space-y-4">
         <div id="dlTimerBox" class="space-y-3">
-          <div class="w-12 h-12 mx-auto rounded-full border-[3px] border-rose-500/25 border-t-rose-500 animate-spin"></div>
+          <div class="w-12 h-12 mx-auto rounded-full border-[3px] border-sky-500/25 border-t-sky-500 animate-spin"></div>
           <p class="text-sm sm:text-base font-bold text-white">
             Preparing Your Direct Download Link...
           </p>
           <p class="text-xs text-slate-400">
-            Please wait <span id="dlCountdownNum" class="text-rose-400 font-bold text-sm">10</span> seconds while we connect to the fastest mirror.
+            Please wait <span id="dlCountdownNum" class="text-sky-400 font-bold text-sm">10</span> seconds while we connect to the fastest mirror.
           </p>
         </div>
 
@@ -271,7 +271,7 @@
           </div>
 
           <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
-            <div class="rounded-lg bg-[#07090e] border border-rose-500/30 px-2 py-1.5 text-rose-300">
+            <div class="rounded-lg bg-[#07090e] border border-sky-500/30 px-2 py-1.5 text-sky-300">
               1. Continue with ads
             </div>
             <div class="rounded-lg bg-[#07090e] border border-blue-500/30 px-2 py-1.5 text-blue-300">
@@ -324,7 +324,7 @@
           
           <div class="flex-1 space-y-3">
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/20"></span>
+              <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/20"></span>
               <span id="modalYear" class="px-2.5 py-1 rounded-md bg-white/[0.06] text-slate-300"></span>
               <span id="modalRating" class="hidden px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/20"></span>
             </div>
@@ -337,7 +337,7 @@
         <!-- Download & Watch Links / Season ZIP + Episodes Selector -->
         <div class="mt-6 pt-5 border-t border-white/[0.08]">
           <h4 id="modalLinksHeading" class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-            <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
             Select Quality — Direct Download or Stream Online
@@ -367,7 +367,7 @@
         <div id="modalCommentsSection" class="mt-7 pt-6 border-t border-white/[0.08] space-y-4">
           <div class="flex items-center justify-between">
             <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
               </svg>
               Comments & Requests
@@ -379,12 +379,12 @@
           <form id="commentForm" onsubmit="submitMovieComment(event)" class="rounded-xl bg-[#07090e] border border-white/[0.08] p-3.5 space-y-2.5">
             <div class="flex flex-col sm:flex-row gap-2.5">
               <input required id="commentUserName" type="text" maxlength="40" placeholder="Your Name *"
-                class="sm:w-1/3 bg-[#0e131e] border border-white/10 focus:border-rose-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+                class="sm:w-1/3 bg-[#0e131e] border border-white/10 focus:border-sky-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
               <input required id="commentUserText" type="text" maxlength="400" placeholder="Write a comment, feedback, or report broken link..."
-                class="flex-1 bg-[#0e131e] border border-white/10 focus:border-rose-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+                class="flex-1 bg-[#0e131e] border border-white/10 focus:border-sky-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
             </div>
             <div class="flex justify-end">
-              <button id="commentSubmitBtn" type="submit" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition">
+              <button id="commentSubmitBtn" type="submit" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition">
                 Post Comment
               </button>
             </div>
@@ -402,7 +402,7 @@
     <div class="bg-[#0e131e] border border-white/15 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Select Video Quality</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Select Video Quality</span>
           <h4 id="epQualityModalTitle" class="text-base font-bold text-white">SEASON 1 • EPISODE 1</h4>
         </div>
         <button onclick="closeEpQualityModal()" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs">✕</button>
@@ -428,13 +428,13 @@
       <form id="adminLoginForm" class="space-y-3.5 text-sm">
         <div>
           <label class="block text-xs text-slate-400 mb-1">Admin Email</label>
-          <input required id="adminEmail" type="email" placeholder="admin@example.com" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+          <input required id="adminEmail" type="email" placeholder="admin@example.com" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Password</label>
-          <input required id="adminPass" type="password" placeholder="••••••••" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+          <input required id="adminPass" type="password" placeholder="••••••••" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
         </div>
-        <button id="loginBtn" type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 font-semibold text-white transition">Continue</button>
+        <button id="loginBtn" type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 font-semibold text-white transition">Continue</button>
       </form>
 
       <!-- Step 2: 2FA Verification or First-Time Enrollment -->
@@ -475,7 +475,7 @@
           <label class="block text-xs text-slate-400 mb-1.5">Content Type *</label>
           <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#07090e] border border-white/10">
             <button type="button" id="typeBtnMovie" onclick="setFormContentType('movie')"
-              class="py-2 rounded-lg text-xs font-bold transition bg-rose-600 text-white shadow">
+              class="py-2 rounded-lg text-xs font-bold transition bg-sky-600 text-white shadow">
               Single Movie
             </button>
             <button type="button" id="typeBtnSeries" onclick="setFormContentType('series')"
@@ -488,7 +488,7 @@
         <div>
           <label class="block text-xs text-slate-400 mb-1">Movie / Series Title *</label>
           <div class="flex gap-2">
-            <input required id="inTitle" type="text" placeholder="e.g. Mirzapur / Ramayana (2026)" class="flex-1 bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+            <input required id="inTitle" type="text" placeholder="e.g. Mirzapur / Ramayana (2026)" class="flex-1 bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
             <button type="button" id="tmdbFetchBtn" onclick="autoFillFromTMDB()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold shrink-0 transition shadow">
               Auto-Fill
             </button>
@@ -502,16 +502,16 @@
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Release Date (DD/MM/YYYY) *</label>
-          <input required id="inReleaseDate" type="date" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3 py-2 text-white outline-none focus:border-rose-500" />
+          <input required id="inReleaseDate" type="date" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3 py-2 text-white outline-none focus:border-sky-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-slate-400 mb-1">Audio / Language</label>
-            <input id="inAudio" type="text" value="Dual Audio (Hindi + English)" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+            <input id="inAudio" type="text" value="Dual Audio (Hindi + English)" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Top Quality Badge</label>
-            <select id="inQuality" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3 py-2 text-white outline-none focus:border-rose-500">
+            <select id="inQuality" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3 py-2 text-white outline-none focus:border-sky-500">
               <option>4K UHD</option>
               <option selected>1080p WEB-DL</option>
               <option>720p HD</option>
@@ -521,11 +521,11 @@
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Pin Order (Optional — 1 = First, 2 = Second, Leave blank for normal)</label>
-          <input id="inPinOrder" type="number" min="1" placeholder="e.g. 1" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+          <input id="inPinOrder" type="number" min="1" placeholder="e.g. 1" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Direct Poster Image URL (Must end with .jpg / .png / .webp)</label>
-          <input id="inPoster" type="url" placeholder="https://i.ibb.co/xxxxxxx/poster.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+          <input id="inPoster" type="url" placeholder="https://i.ibb.co/xxxxxxx/poster.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
         </div>
 
         <!-- Complete Season ZIP Packs Section (Shown only in Web Series mode, Multi-Quality) -->
@@ -541,7 +541,7 @@
         <div id="movieLinksSection" class="space-y-2 pt-1">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-semibold text-slate-300">Download / Stream Links *</label>
-            <button type="button" onclick="addMovieLinkRow()" class="text-xs font-bold text-rose-400 hover:text-rose-300">+ Add Quality</button>
+            <button type="button" onclick="addMovieLinkRow()" class="text-xs font-bold text-sky-400 hover:text-sky-300">+ Add Quality</button>
           </div>
           <div id="movieLinkInputsWrap" class="space-y-2.5"></div>
         </div>
@@ -552,7 +552,7 @@
             <label class="block text-xs font-bold text-slate-200">Seasons & Episodes *</label>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="sortSeasonCardsAuto()" class="text-[11px] font-bold bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 px-2.5 py-1 rounded-lg border border-white/10">Sort 1-2-3</button>
-              <button type="button" onclick="addSeasonCard()" class="text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-lg shadow">+ Add Season</button>
+              <button type="button" onclick="addSeasonCard()" class="text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white px-3 py-1 rounded-lg shadow">+ Add Season</button>
             </div>
           </div>
           <div id="seasonsBuilderWrap" class="space-y-3"></div>
@@ -560,13 +560,13 @@
 
         <div>
           <label class="block text-xs text-slate-400 mb-1">Direct Screenshots URLs (Comma separated, Optional)</label>
-          <input id="inScreenshots" type="text" placeholder="https://i.ibb.co/.../1.jpg, https://i.ibb.co/.../2.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500" />
+          <input id="inScreenshots" type="text" placeholder="https://i.ibb.co/.../1.jpg, https://i.ibb.co/.../2.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Short Description</label>
-          <textarea id="inDesc" rows="2" placeholder="Storyline or release info..." class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-rose-500"></textarea>
+          <textarea id="inDesc" rows="2" placeholder="Storyline or release info..." class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500"></textarea>
         </div>
-        <button id="submitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 font-semibold text-white transition">Publish Movie</button>
+        <button id="submitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 font-semibold text-white transition">Publish Movie</button>
       </form>
     </div>
   </div>
@@ -807,7 +807,7 @@
       if (!movie) return;
 
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
-      const downloadItems = rawLinks.filter(item => item && item.url);
+      const downloadItems = rawLinks.filter(item => item && item.url && !item.meta_rating);
       const linkObj = downloadItems[linkIndex] || downloadItems[0];
       if (!linkObj) return;
 
@@ -1104,7 +1104,7 @@
           <button type="button" onclick="toggleFormCategory('${cat}')"
             class="px-2.5 py-1 rounded-lg text-xs font-semibold transition border ${
               active
-                ? "bg-rose-600 text-white border-rose-500 shadow-sm"
+                ? "bg-sky-600 text-white border-sky-500 shadow-sm"
                 : "bg-[#0e131e] text-slate-400 border-white/10 hover:text-white"
             }">
             ${active ? "✓ " : "+ "}${cat}
@@ -1137,7 +1137,7 @@
       const titleInput = document.getElementById("inTitle");
 
       if (type === "series") {
-        btnSeries.className = "py-2 rounded-lg text-xs font-bold transition bg-rose-600 text-white shadow";
+        btnSeries.className = "py-2 rounded-lg text-xs font-bold transition bg-sky-600 text-white shadow";
         btnMovie.className = "py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
         zipSection.classList.remove("hidden");
         movieLinksSec.classList.add("hidden");
@@ -1153,7 +1153,7 @@
           addSeasonCard(1);
         }
       } else {
-        btnMovie.className = "py-2 rounded-lg text-xs font-bold transition bg-rose-600 text-white shadow";
+        btnMovie.className = "py-2 rounded-lg text-xs font-bold transition bg-sky-600 text-white shadow";
         btnSeries.className = "py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
         zipSection.classList.add("hidden");
         movieLinksSec.classList.remove("hidden");
@@ -1214,9 +1214,9 @@
       const row = document.createElement("div");
       row.className = "grid grid-cols-12 gap-2 movie-link-row";
       row.innerHTML = `
-        <input type="text" value="${escapeHtml(labelVal)}" placeholder="1080p / 720p" class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-rose-500 link-label" />
-        <input type="text" value="${escapeHtml(sizeVal)}" placeholder="Size (3.43 GB)" class="col-span-3 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-rose-500 link-size" />
-        <input ${isFirst ? 'required' : ''} type="url" value="${escapeHtml(urlVal)}" onchange="const r=this.closest('.movie-link-row'); autoDetectLinkInfo(this, r.querySelector('.link-label'), r.querySelector('.link-size'), false)" placeholder="https://tgfilestream..." class="${isFirst ? 'col-span-5' : 'col-span-4'} bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-rose-500 link-url" />
+        <input type="text" value="${escapeHtml(labelVal)}" placeholder="1080p / 720p" class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-label" />
+        <input type="text" value="${escapeHtml(sizeVal)}" placeholder="Size (3.43 GB)" class="col-span-3 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-size" />
+        <input ${isFirst ? 'required' : ''} type="url" value="${escapeHtml(urlVal)}" onchange="const r=this.closest('.movie-link-row'); autoDetectLinkInfo(this, r.querySelector('.link-label'), r.querySelector('.link-size'), false)" placeholder="https://tgfilestream..." class="${isFirst ? 'col-span-5' : 'col-span-4'} bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-url" />
         ${isFirst ? '' : '<button type="button" onclick="this.parentElement.remove()" class="col-span-1 rounded-lg bg-white/10 hover:bg-red-600 text-xs text-white">✕</button>'}
       `;
       wrap.appendChild(row);
@@ -1251,7 +1251,7 @@
         <div class="p-3 space-y-2.5 season-card-body">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Episodes in this Season</span>
-            <button type="button" onclick="addEpisodeToSeasonCard(this)" class="text-[11px] font-bold bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 px-2.5 py-1 rounded-lg transition">
+            <button type="button" onclick="addEpisodeToSeasonCard(this)" class="text-[11px] font-bold bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white border border-sky-500/30 px-2.5 py-1 rounded-lg transition">
               + Add Episode
             </button>
           </div>
@@ -1275,7 +1275,7 @@
       epBox.className = "p-2.5 rounded-xl bg-[#0e131e] border border-white/10 space-y-2 ep-item-box";
       epBox.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <input type="text" value="${escapeHtml(epName)}" placeholder="EPISODE 1" class="w-36 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase outline-none focus:border-rose-500 ep-title-input" />
+          <input type="text" value="${escapeHtml(epName)}" placeholder="EPISODE 1" class="w-36 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase outline-none focus:border-sky-500 ep-title-input" />
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="addQualityToEpisodeBox(this)" class="text-[11px] font-bold bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 px-2 py-1 rounded-lg transition">
               + Add Quality
@@ -1302,9 +1302,9 @@
       const row = document.createElement("div");
       row.className = "grid grid-cols-12 gap-1.5 ep-quality-row";
       row.innerHTML = `
-        <input type="text" value="${escapeHtml(defaultRes)}" placeholder="1080p / 720p / 480p" class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2 py-1.5 text-xs font-semibold text-amber-300 outline-none focus:border-rose-500 ep-q-label" />
-        <input type="text" value="${escapeHtml(qSize)}" placeholder="Size (450 MB)" class="col-span-3 bg-[#07090e] border border-white/10 rounded-lg px-2 py-1.5 text-xs text-slate-300 outline-none focus:border-rose-500 ep-q-size" />
-        <input type="url" value="${escapeHtml(qUrl)}" onchange="const r=this.closest('.ep-quality-row'); autoDetectLinkInfo(this, r.querySelector('.ep-q-label'), r.querySelector('.ep-q-size'), false)" placeholder="https://tgfilestream..." class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white outline-none focus:border-rose-500 ep-q-url" />
+        <input type="text" value="${escapeHtml(defaultRes)}" placeholder="1080p / 720p / 480p" class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2 py-1.5 text-xs font-semibold text-amber-300 outline-none focus:border-sky-500 ep-q-label" />
+        <input type="text" value="${escapeHtml(qSize)}" placeholder="Size (450 MB)" class="col-span-3 bg-[#07090e] border border-white/10 rounded-lg px-2 py-1.5 text-xs text-slate-300 outline-none focus:border-sky-500 ep-q-size" />
+        <input type="url" value="${escapeHtml(qUrl)}" onchange="const r=this.closest('.ep-quality-row'); autoDetectLinkInfo(this, r.querySelector('.ep-q-label'), r.querySelector('.ep-q-size'), false)" placeholder="https://tgfilestream..." class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white outline-none focus:border-sky-500 ep-q-url" />
         <button type="button" onclick="this.parentElement.remove()" class="col-span-1 rounded-lg bg-white/10 hover:bg-red-600 text-xs text-slate-300 hover:text-white">✕</button>
       `;
       list.appendChild(row);
@@ -1404,7 +1404,7 @@
 
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
       const zipItems = rawLinks.filter(item => item && item.url && item.is_zip);
-      const episodeOrMovieItems = rawLinks.filter(item => item && item.url && !item.is_zip);
+      const episodeOrMovieItems = rawLinks.filter(item => item && item.url && !item.is_zip && !item.meta_rating);
       const screenshotUrls = rawLinks.filter(item => item && item.screenshot).map(item => item.screenshot);
 
       document.getElementById("inScreenshots").value = screenshotUrls.join(", ");
@@ -1516,7 +1516,7 @@
       if (movie.poster_url) {
         return `<img src="${movie.poster_url}" alt="${escapeHtml(movie.title)}" loading="lazy" class="w-full h-full object-cover poster-zoom transition duration-300" onerror="this.style.display='none'" />`;
       }
-      const [c1, c2] = movie.gradient || ["#be123c", "#0f172a"];
+      const [c1, c2] = movie.gradient || ["#0284c7", "#0f172a"];
       return `
         <div class="w-full h-full flex flex-col justify-between p-4 poster-zoom transition duration-300 relative"
              style="background: linear-gradient(145deg, ${c1}, ${c2});">
@@ -1546,7 +1546,7 @@
           <button onclick="selectCategory('${cat}')"
             class="px-3.5 py-1.5 rounded-lg whitespace-nowrap transition ${
               isActive
-                ? "bg-rose-600 text-white font-semibold shadow-md shadow-rose-600/25"
+                ? "bg-sky-600 text-white font-semibold shadow-md shadow-sky-600/25"
                 : "bg-[#0e131e] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.07]"
             }">
             ${cat}
@@ -1604,7 +1604,7 @@
             ${canManage ? `
               <div class="absolute top-2 right-2 z-20 flex gap-1.5">
                 <button onclick="quickPinMovie(event, '${movie.id}')" class="px-2 py-1 rounded-md ${movie.pin_order ? 'bg-amber-500 text-black' : 'bg-black/80 text-white border border-white/15'} text-[10px] font-bold shadow">Pin${movie.pin_order ? ' #' + movie.pin_order : ''}</button>
-                <button onclick="openEditModal(event, '${movie.id}')" class="px-2 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-[10px] font-bold text-white shadow">Edit</button>
+                <button onclick="openEditModal(event, '${movie.id}')" class="px-2 py-1 rounded-md bg-sky-600 hover:bg-sky-500 text-[10px] font-bold text-white shadow">Edit</button>
                 <button onclick="deleteMovie(event, '${movie.id}')" class="px-2 py-1 rounded-md bg-red-600 hover:bg-red-500 text-[10px] font-bold text-white shadow">Del</button>
               </div>
             ` : ''}
@@ -1620,14 +1620,14 @@
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
               <div>
-                <h3 class="font-semibold text-[13px] sm:text-sm text-slate-100 group-hover:text-rose-400 transition line-clamp-2 leading-snug">
+                <h3 class="font-semibold text-[13px] sm:text-sm text-slate-100 group-hover:text-sky-400 transition line-clamp-2 leading-snug">
                   ${escapeHtml(movie.title)}
                 </h3>
                 <p class="text-[11px] text-slate-400 mt-1 line-clamp-1">${escapeHtml(movie.audio || 'Multi Audio')}</p>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-white/[0.06] text-[11px] text-slate-400">
                 <span>${escapeHtml(movie.display_date || movie.year || 2026)}</span>
-                <span class="text-rose-400 font-semibold inline-flex items-center gap-1">
+                <span class="text-sky-400 font-semibold inline-flex items-center gap-1">
                   ${isSeries ? 'Episodes' : 'Download'}
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </span>
@@ -1665,12 +1665,12 @@
       optionsWrap.innerHTML = matchingZips.map(z => `
         <a href="${AD_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
            onclick="openDownloadPage('${movie.id}', ${z._origIndex})"
-           class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.06] border border-amber-500/30 hover:border-amber-400 transition group">
-          <div>
-            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300">${escapeHtml(z.label || '1080p ZIP')}</p>
-            <p class="text-[11px] text-slate-400">${escapeHtml(z.size || 'Complete Season Pack')}</p>
+           class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.06] border border-amber-500/30 hover:border-amber-400 transition group">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300 truncate">${escapeHtml(z.label || '1080p ZIP')}</p>
+            <p class="text-[11px] text-slate-400 truncate">${escapeHtml(z.size || 'Complete Season Pack')}</p>
           </div>
-          <span class="px-3 py-1.5 rounded-lg bg-amber-500 group-hover:bg-amber-400 text-black text-xs font-extrabold shadow">
+          <span class="px-3 py-1.5 rounded-lg bg-amber-500 group-hover:bg-amber-400 text-black text-xs font-extrabold shadow shrink-0 whitespace-nowrap">
             Download
           </span>
         </a>
@@ -1708,12 +1708,12 @@
       optionsWrap.innerHTML = matchingQualities.map(q => `
         <a href="${AD_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
            onclick="openDownloadPage('${movie.id}', ${q._origIndex})"
-           class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.06] border border-white/10 hover:border-rose-500 transition group">
-          <div>
-            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300">${escapeHtml(q.label || '1080p HD')}</p>
-            <p class="text-[11px] text-slate-400">${escapeHtml(q.size || 'High-Speed Cloud')}</p>
+           class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.06] border border-white/10 hover:border-sky-500 transition group">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300 truncate">${escapeHtml(q.label || '1080p HD')}</p>
+            <p class="text-[11px] text-slate-400 truncate">${escapeHtml(q.size || 'High-Speed Cloud')}</p>
           </div>
-          <span class="px-3 py-1.5 rounded-lg bg-rose-600 group-hover:bg-rose-500 text-white text-xs font-bold shadow">
+          <span class="px-3 py-1.5 rounded-lg bg-sky-600 group-hover:bg-sky-500 text-white text-xs font-bold shadow shrink-0 whitespace-nowrap">
             Download
           </span>
         </a>
@@ -1740,7 +1740,7 @@
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
       const indexedLinks = rawLinks
         .map((item, idx) => ({ ...item, _origIndex: idx }))
-        .filter(item => item && item.url);
+        .filter(item => item && item.url && !item.meta_rating);
 
       const zipItems = indexedLinks.filter(item => item.is_zip);
       const episodeItems = indexedLinks.filter(item => !item.is_zip);
@@ -1792,13 +1792,13 @@
                 <a href="${AD_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
                    onclick="handleZipClick(event, '${movie.id}', '${safeZipTitle}')"
                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#0e131e] hover:bg-white/[0.06] border border-amber-500/35 hover:border-amber-400 transition group">
-                  <div>
-                    <p class="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 uppercase transition">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 uppercase transition truncate">
                       ${escapeHtml(grp.title)}
                     </p>
-                    <p class="text-[11px] text-slate-400">${escapeHtml(qBadges)}</p>
+                    <p class="text-[11px] text-slate-400 truncate">${escapeHtml(qBadges)}</p>
                   </div>
-                  <span class="px-3 py-1.5 rounded-lg bg-amber-500 group-hover:bg-amber-400 text-black text-xs font-extrabold shadow shrink-0">
+                  <span class="px-3 py-1.5 rounded-lg bg-amber-500 group-hover:bg-amber-400 text-black text-xs font-extrabold shadow shrink-0 whitespace-nowrap">
                     ${grp.items.length > 1 ? 'Select Quality' : 'Download ZIP'}
                   </span>
                 </a>
@@ -1823,7 +1823,7 @@
                 <button type="button" onclick="renderSeriesEpisodes('${movie.id}', '${s.replace(/'/g, "\\'")}')"
                   class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition border ${
                     isSelected
-                      ? "bg-rose-600 text-white border-rose-500 shadow-lg shadow-rose-600/25"
+                      ? "bg-sky-600 text-white border-sky-500 shadow-lg shadow-sky-600/25"
                       : "bg-[#07090e] text-slate-300 border-white/10 hover:border-white/20 hover:text-white"
                   }">
                   <span>${escapeHtml(s)}</span>
@@ -1846,17 +1846,17 @@
               return `
                 <a href="${AD_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
                    onclick="handleEpisodeClick(event, '${movie.id}', '${safeSeason}', '${safeEp}')"
-                   class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.05] border border-white/10 hover:border-rose-500/60 transition group">
-                  <div class="flex items-center gap-3">
-                    <span class="w-8 h-8 rounded-lg bg-rose-600/15 border border-rose-500/30 text-rose-400 font-bold text-xs flex items-center justify-center shrink-0">
+                   class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.05] border border-white/10 hover:border-sky-500/60 transition group">
+                  <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <span class="w-8 h-8 rounded-lg bg-sky-600/15 border border-sky-500/30 text-sky-400 font-bold text-xs flex items-center justify-center shrink-0">
                       ${i + 1}
                     </span>
-                    <div>
-                      <p class="text-sm font-bold text-white group-hover:text-rose-400 transition">${escapeHtml(grp.title)}</p>
-                      <p class="text-[11px] text-slate-400">${escapeHtml(qBadges)}</p>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-bold text-white group-hover:text-sky-400 transition truncate">${escapeHtml(grp.title)}</p>
+                      <p class="text-[11px] text-slate-400 truncate">${escapeHtml(qBadges)}</p>
                     </div>
                   </div>
-                  <span class="px-3 py-1.5 rounded-lg bg-rose-600 group-hover:bg-rose-500 text-white text-xs font-bold shadow shrink-0">
+                  <span class="px-3 py-1.5 rounded-lg bg-sky-600 group-hover:bg-sky-500 text-white text-xs font-bold shadow shrink-0 whitespace-nowrap">
                     ${grp.items.length > 1 ? 'Select Quality' : 'Download'}
                   </span>
                 </a>
@@ -1869,21 +1869,29 @@
       document.getElementById("modalLinks").innerHTML = zipBlockHTML + episodesBlockHTML;
     }
 
-    // ==================== USER COMMENTS & ADMIN REPLY LOGIC ====================
-    function renderMovieComments(movieId) {
-      const movie = allMovies.find(m => String(m.id) === String(movieId));
+    // ==================== USER COMMENTS & ADMIN REPLY LOGIC (DEDICATED TABLE) ====================
+    async function renderMovieComments(movieId) {
       const wrap = document.getElementById("commentsListWrap");
       const badge = document.getElementById("commentCountBadge");
-      if (!movie || !wrap) return;
+      if (!wrap || !movieId) return;
 
-      const rawLinks = Array.isArray(movie.links) ? movie.links : [];
-      const comments = rawLinks
-        .map((item, idx) => ({ ...item, _rawIdx: idx }))
-        .filter(item => item && item.is_comment);
+      wrap.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Loading comments...</p>`;
 
-      if (badge) badge.textContent = comments.length;
+      const { data: comments, error } = await supabaseClient
+        .from('movie_comments')
+        .select('*')
+        .eq('movie_id', movieId)
+        .order('created_at', { ascending: false });
 
-      if (comments.length === 0) {
+      if (error) {
+        wrap.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Comments unavailable right now.</p>`;
+        return;
+      }
+
+      const list = comments || [];
+      if (badge) badge.textContent = list.length;
+
+      if (list.length === 0) {
         wrap.innerHTML = `
           <p class="text-xs text-slate-500 text-center py-4 bg-[#07090e]/50 rounded-xl border border-white/[0.05]">
             No comments yet. Be the first to share feedback or request a quality.
@@ -1892,7 +1900,7 @@
         return;
       }
 
-      wrap.innerHTML = comments.slice().reverse().map(c => {
+      wrap.innerHTML = list.map(c => {
         const dateLabel = c.created_at
           ? new Date(c.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
           : "";
@@ -1900,27 +1908,27 @@
           <div class="rounded-xl bg-[#07090e] border border-white/[0.08] p-3.5 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-full bg-rose-600/20 border border-rose-500/30 text-rose-400 font-bold text-xs flex items-center justify-center uppercase">
-                  ${escapeHtml((c.user || "U").charAt(0))}
+                <div class="w-7 h-7 rounded-full bg-sky-600/20 border border-sky-500/30 text-sky-400 font-bold text-xs flex items-center justify-center uppercase">
+                  ${escapeHtml((c.user_name || "U").charAt(0))}
                 </div>
                 <div>
-                  <p class="text-xs font-bold text-white">${escapeHtml(c.user || "Visitor")}</p>
+                  <p class="text-xs font-bold text-white">${escapeHtml(c.user_name || "Visitor")}</p>
                   ${dateLabel ? `<p class="text-[10px] text-slate-500">${dateLabel}</p>` : ''}
                 </div>
               </div>
               ${isAdmin ? `
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="toggleAdminReplyBox(${c._rawIdx})" class="px-2 py-1 rounded-md bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-[10px] font-bold transition">
+                  <button type="button" onclick="toggleAdminReplyBox('${c.id}')" class="px-2 py-1 rounded-md bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white text-[10px] font-bold transition">
                     ${c.admin_reply ? 'Edit Reply' : 'Reply'}
                   </button>
-                  <button type="button" onclick="deleteMovieComment('${movie.id}', ${c._rawIdx})" class="px-2 py-1 rounded-md bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white text-[10px] font-bold transition">
+                  <button type="button" onclick="deleteMovieComment('${movieId}', '${c.id}')" class="px-2 py-1 rounded-md bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white text-[10px] font-bold transition">
                     Delete
                   </button>
                 </div>
               ` : ''}
             </div>
 
-            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed pl-9">${escapeHtml(c.text)}</p>
+            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed pl-9">${escapeHtml(c.comment_text)}</p>
 
             ${c.admin_reply ? `
               <div class="ml-9 p-2.5 rounded-lg bg-emerald-500/[0.07] border border-emerald-500/25 space-y-1">
@@ -1932,10 +1940,10 @@
             ` : ''}
 
             ${isAdmin ? `
-              <div id="replyBox_${c._rawIdx}" class="hidden ml-9 pt-1 flex gap-2">
-                <input id="replyInput_${c._rawIdx}" type="text" value="${escapeHtml(c.admin_reply || "")}" placeholder="Write admin reply..."
+              <div id="replyBox_${c.id}" class="hidden ml-9 pt-1 flex gap-2">
+                <input id="replyInput_${c.id}" type="text" value="${escapeHtml(c.admin_reply || "")}" placeholder="Write admin reply..."
                   class="flex-1 bg-[#0e131e] border border-white/15 focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
-                <button type="button" onclick="saveAdminCommentReply('${movie.id}', ${c._rawIdx})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                <button type="button" onclick="saveAdminCommentReply('${movieId}', '${c.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
                   Send
                 </button>
               </div>
@@ -1945,12 +1953,12 @@
       }).join("");
     }
 
-    function toggleAdminReplyBox(rawIdx) {
-      const box = document.getElementById(`replyBox_${rawIdx}`);
+    function toggleAdminReplyBox(commentId) {
+      const box = document.getElementById(`replyBox_${commentId}`);
       if (!box) return;
       box.classList.toggle("hidden");
       if (!box.classList.contains("hidden")) {
-        const inp = document.getElementById(`replyInput_${rawIdx}`);
+        const inp = document.getElementById(`replyInput_${commentId}`);
         if (inp) inp.focus();
       }
     }
@@ -1958,34 +1966,23 @@
     async function submitMovieComment(event) {
       event.preventDefault();
       if (!activeModalMovieId) return;
-      const movie = allMovies.find(m => String(m.id) === String(activeModalMovieId));
-      if (!movie || String(movie.id).startsWith("sample-")) return;
 
       const nameEl = document.getElementById("commentUserName");
       const textEl = document.getElementById("commentUserText");
       const btn = document.getElementById("commentSubmitBtn");
 
-      const user = nameEl.value.trim();
-      const text = textEl.value.trim();
-      if (!user || !text) return;
+      const user_name = nameEl.value.trim();
+      const comment_text = textEl.value.trim();
+      if (!user_name || !comment_text) return;
 
       btn.textContent = "Posting...";
       btn.disabled = true;
 
-      localStorage.setItem("mmd_comment_user", user);
-
-      const updatedLinks = Array.isArray(movie.links) ? [...movie.links] : [];
-      updatedLinks.push({
-        is_comment: true,
-        user,
-        text,
-        created_at: new Date().toISOString()
-      });
+      localStorage.setItem("mmd_comment_user", user_name);
 
       const { error } = await supabaseClient
-        .from('movies')
-        .update({ download_links: updatedLinks })
-        .eq('id', movie.id);
+        .from('movie_comments')
+        .insert([{ movie_id: activeModalMovieId, user_name, comment_text }]);
 
       btn.textContent = "Post Comment";
       btn.disabled = false;
@@ -1995,61 +1992,43 @@
         return;
       }
 
-      movie.links = updatedLinks;
       textEl.value = "";
-      renderMovieComments(movie.id);
+      await renderMovieComments(activeModalMovieId);
     }
 
-    async function saveAdminCommentReply(movieId, rawIdx) {
+    async function saveAdminCommentReply(movieId, commentId) {
       if (!isAdmin) return;
-      const movie = allMovies.find(m => String(m.id) === String(movieId));
-      if (!movie) return;
-
-      const inp = document.getElementById(`replyInput_${rawIdx}`);
+      const inp = document.getElementById(`replyInput_${commentId}`);
       if (!inp) return;
       const replyText = inp.value.trim();
 
-      const updatedLinks = Array.isArray(movie.links) ? [...movie.links] : [];
-      if (!updatedLinks[rawIdx] || !updatedLinks[rawIdx].is_comment) return;
-
-      updatedLinks[rawIdx] = {
-        ...updatedLinks[rawIdx],
-        admin_reply: replyText || null
-      };
-
       const { error } = await supabaseClient
-        .from('movies')
-        .update({ download_links: updatedLinks })
-        .eq('id', movie.id);
+        .from('movie_comments')
+        .update({ admin_reply: replyText || null })
+        .eq('id', commentId);
 
       if (error) {
         alert("Reply failed: " + error.message);
         return;
       }
 
-      movie.links = updatedLinks;
-      renderMovieComments(movie.id);
+      await renderMovieComments(movieId);
     }
 
-    async function deleteMovieComment(movieId, rawIdx) {
+    async function deleteMovieComment(movieId, commentId) {
       if (!isAdmin || !confirm("Delete this comment?")) return;
-      const movie = allMovies.find(m => String(m.id) === String(movieId));
-      if (!movie) return;
-
-      const updatedLinks = (Array.isArray(movie.links) ? movie.links : []).filter((_, idx) => idx !== rawIdx);
 
       const { error } = await supabaseClient
-        .from('movies')
-        .update({ download_links: updatedLinks })
-        .eq('id', movie.id);
+        .from('movie_comments')
+        .delete()
+        .eq('id', commentId);
 
       if (error) {
         alert("Delete failed: " + error.message);
         return;
       }
 
-      movie.links = updatedLinks;
-      renderMovieComments(movie.id);
+      await renderMovieComments(movieId);
     }
 
     function openMovieModal(id, skipPushState = false) {
@@ -2083,7 +2062,7 @@
       const shareUrl = `${window.location.pathname}?m=${encodeURIComponent(shareSlug)}`;
 
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
-      const downloadItems = rawLinks.filter(item => item && item.url && !item.is_comment && !item.meta_rating);
+      const downloadItems = rawLinks.filter(item => item && item.url && !item.meta_rating);
       const screenshotUrls = movie.screenshots || rawLinks.filter(item => item && item.screenshot).map(item => item.screenshot);
 
       const ssWrap = document.getElementById("modalScreenshotsWrap");
@@ -2091,7 +2070,7 @@
       if (screenshotUrls.length > 0) {
         ssWrap.classList.remove("hidden");
         ssGrid.innerHTML = screenshotUrls.map(src => `
-          <img src="${src}" onclick="zoomScreenshot('${src}')" alt="Screenshot" class="w-full aspect-video object-cover rounded-lg border border-white/10 cursor-zoom-in hover:border-rose-500 transition" />
+          <img src="${src}" onclick="zoomScreenshot('${src}')" alt="Screenshot" class="w-full aspect-video object-cover rounded-lg border border-white/10 cursor-zoom-in hover:border-sky-500 transition" />
         `).join("");
       } else {
         ssWrap.classList.add("hidden");
@@ -2102,7 +2081,7 @@
 
       if (isSeries) {
         headingEl.innerHTML = `
-          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
+          <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>
           Download Complete Season ZIP or Single Episodes
         `;
         const episodeItems = downloadItems.filter(i => !i.is_zip);
@@ -2116,7 +2095,7 @@
       } else {
         activeSelectedSeason = null;
         headingEl.innerHTML = `
-          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
           Select Quality — Direct Download or Stream Online
@@ -2129,12 +2108,12 @@
         document.getElementById("modalLinks").innerHTML = links.map((l, idx) => {
           const isDirectVideo = /\.(mp4|webm)(\?|$)/i.test(l.url);
           return `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-[#07090e] border border-white/10">
-              <div>
-                <p class="text-sm font-bold text-white">${escapeHtml(l.label)}</p>
-                <p class="text-xs text-slate-400">${escapeHtml(l.size || 'High-Speed Cloud Mirror')}</p>
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] border border-white/10">
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-white truncate">${escapeHtml(l.label)}</p>
+                <p class="text-xs text-slate-400 truncate">${escapeHtml(l.size || 'High-Speed Cloud Mirror')}</p>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 shrink-0">
                 ${isDirectVideo ? `
                   <button onclick="startStreamPlayer('${l.url}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow transition">
                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -2142,7 +2121,7 @@
                   </button>` : ''}
                 <a href="${AD_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
                    onclick="openDownloadPage('${movie.id}', ${idx})"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition">
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition whitespace-nowrap">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   Direct Download
                 </a>
@@ -2152,7 +2131,6 @@
         }).join("");
       }
 
-      // Pre-fill saved commenter name if available & render comments
       const savedName = localStorage.getItem("mmd_comment_user");
       if (savedName && document.getElementById("commentUserName")) {
         document.getElementById("commentUserName").value = savedName;
@@ -2433,16 +2411,6 @@
         ssRaw.split(",").map(s => s.trim()).filter(Boolean).forEach(screenshot => {
           linkEntries.push({ screenshot });
         });
-      }
-
-      // Preserve existing user comments when editing a movie
-      if (editId) {
-        const existingMovie = allMovies.find(m => String(m.id) === String(editId));
-        if (existingMovie && Array.isArray(existingMovie.links)) {
-          existingMovie.links
-            .filter(item => item && item.is_comment)
-            .forEach(c => linkEntries.push(c));
-        }
       }
 
       const payload = {
