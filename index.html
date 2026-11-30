@@ -646,6 +646,8 @@
       return "";
     }
 
+        window._tmdbSearchResults = [];
+
     // ==================== TMDB AUTO-FILL ====================
     async function autoFillFromTMDB() {
       let query = document.getElementById("inTitle").value.trim();
@@ -669,31 +671,28 @@
           alert("TMDB-te ei naame kichu pawa jayni.");
           resultsWrap.classList.add("hidden");
         } else {
+          window._tmdbSearchResults = items.map(item => ({
+            id: item.id,
+            title: item.title || item.name || "",
+            date: item.release_date || item.first_air_date || "",
+            overview: item.overview || "",
+            poster: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : "",
+            media_type: item.media_type,
+            lang: item.original_language || "",
+            rating: item.vote_average && item.vote_average > 0 ? Number(item.vote_average).toFixed(1) : ""
+          }));
+
           resultsWrap.classList.remove("hidden");
-          resultsWrap.innerHTML = items.map(item => {
-            const name = item.title || item.name || "";
-            const date = item.release_date || item.first_air_date || "";
-            const yr = date ? date.slice(0, 4) : "N/A";
+          resultsWrap.innerHTML = window._tmdbSearchResults.map((item, idx) => {
+            const yr = item.date ? item.date.slice(0, 4) : "N/A";
             const typeLabel = item.media_type === "tv" ? "Series" : "Movie";
-            const poster = item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : "";
-            const ratingVal = item.vote_average && item.vote_average > 0 ? Number(item.vote_average).toFixed(1) : "";
-            const safeItem = encodeURIComponent(JSON.stringify({
-              id: item.id,
-              title: name,
-              date,
-              overview: item.overview || "",
-              poster,
-              media_type: item.media_type,
-              lang: item.original_language || "",
-              rating: ratingVal
-            }));
             return `
-              <button type="button" onclick="selectTMDBItem('${safeItem}')"
+              <button type="button" onclick="selectTMDBItem(${idx})"
                 class="w-full flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-white/[0.06] text-left transition">
-                <img src="${poster}" class="w-8 h-11 object-cover rounded bg-slate-800 shrink-0" onerror="this.style.display='none'" />
+                <img src="${item.poster}" class="w-8 h-11 object-cover rounded bg-slate-800 shrink-0" onerror="this.style.display='none'" />
                 <div class="min-w-0 flex-1">
-                  <p class="text-xs font-bold text-white truncate">${escapeHtml(name)} (${yr})</p>
-                  <p class="text-[10px] text-amber-400 font-semibold">${typeLabel} • Lang: ${(item.original_language || '').toUpperCase()}${ratingVal ? ' • ★ ' + ratingVal : ''}</p>
+                  <p class="text-xs font-bold text-white truncate">${escapeHtml(item.title)} (${yr})</p>
+                  <p class="text-[10px] text-amber-400 font-semibold">${typeLabel} • Lang: ${(item.lang || '').toUpperCase()}${item.rating ? ' • ★ ' + item.rating : ''}</p>
                 </div>
               </button>
             `;
@@ -707,8 +706,10 @@
       btn.disabled = false;
     }
 
-    function selectTMDBItem(encoded) {
-      const item = JSON.parse(decodeURIComponent(encoded));
+    function selectTMDBItem(index) {
+      const item = window._tmdbSearchResults[index];
+      if (!item) return;
+
       const yr = item.date ? item.date.slice(0, 4) : "2026";
       const typeTag = item.media_type === "tv" ? "Full Series" : "Full Movie";
       document.getElementById("inTitle").value = `Download ${item.title} (${yr}) ${typeTag} V2 HQ-HDTC (ORG Multi Audio: Hindi-Tamil-Telugu-Malayalam-Kannada) 1080p, 720p & 480p [x264/HEVC] | Multi Movie Downloader`;
@@ -733,7 +734,6 @@
       renderFormCategoryChips();
       document.getElementById("tmdbResultsWrap").classList.add("hidden");
 
-      // Auto-fetch official YouTube Trailer from TMDB
       if (item.id && item.media_type) {
         document.getElementById("inTrailer").value = "";
         fetch(`https://api.themoviedb.org/3/${item.media_type}/${item.id}/videos?api_key=${TMDB_API_KEY}`)
