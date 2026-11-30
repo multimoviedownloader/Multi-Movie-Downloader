@@ -259,7 +259,7 @@
           </div>
         </div>
 
-                <!-- Video Download Tutorial -->
+        <!-- Video Download Tutorial -->
         <div class="mt-4 text-left rounded-2xl bg-gradient-to-b from-amber-500/[0.07] to-[#0e131e] border border-amber-500/30 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400">
@@ -419,6 +419,13 @@
 
           <!-- Post Comment Form -->
           <form id="commentForm" onsubmit="submitMovieComment(event)" class="rounded-xl bg-[#07090e] border border-white/[0.08] p-3.5 space-y-2.5">
+            <div id="adminCommentBanner" class="hidden flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-300 font-semibold">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Posting as Official Admin
+              </span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] uppercase tracking-wider font-extrabold">Admin Badge</span>
+            </div>
             <div class="flex flex-col sm:flex-row gap-2.5">
               <input required id="commentUserName" type="text" maxlength="40" placeholder="Your Name *"
                 class="sm:w-1/3 bg-[#0e131e] border border-white/10 focus:border-sky-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
@@ -606,8 +613,8 @@
         </div>
 
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Direct Screenshots URLs (Comma separated, Optional)</label>
-          <input id="inScreenshots" type="text" placeholder="https://i.ibb.co/.../1.jpg, https://i.ibb.co/.../2.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
+          <label class="block text-xs text-slate-400 mb-1">Direct Screenshots URLs (Paste multiple links — auto-splits automatically)</label>
+          <textarea id="inScreenshots" rows="2" placeholder="Paste all screenshot links together (no commas needed):&#10;https://i.ibb.co/.../1.jpg https://i.ibb.co/.../2.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-sky-500"></textarea>
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Short Description</label>
@@ -638,6 +645,13 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function extractScreenshotUrls(rawInput) {
+      const text = String(rawInput || "").trim();
+      if (!text) return [];
+      const matched = text.match(/https?:\/\/[^\s,"'<>]+/gi);
+      return matched ? matched.map(u => u.trim()).filter(Boolean) : [];
     }
 
     function getEmbedPlayerUrl(rawUrl, autoPlay = true) {
@@ -1045,11 +1059,30 @@
       modal.classList.add("flex");
     }
 
+    function syncAdminCommentFormState() {
+      const banner = document.getElementById("adminCommentBanner");
+      const nameInp = document.getElementById("commentUserName");
+      if (!banner || !nameInp) return;
+
+      if (isAdmin) {
+        banner.classList.remove("hidden");
+        if (!nameInp.value.trim() || nameInp.value === localStorage.getItem("mmd_comment_user")) {
+          nameInp.value = "Multi Movie Downloader";
+        }
+      } else {
+        banner.classList.add("hidden");
+        if (nameInp.value === "Multi Movie Downloader") {
+          nameInp.value = localStorage.getItem("mmd_comment_user") || "";
+        }
+      }
+    }
+
     async function checkAdminSession() {
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (!session) {
         isAdmin = false;
         document.getElementById("adminBar").classList.add("hidden");
+        syncAdminCommentFormState();
         filterAndRender();
         return;
       }
@@ -1062,6 +1095,7 @@
         isAdmin = false;
         document.getElementById("adminBar").classList.add("hidden");
       }
+      syncAdminCommentFormState();
       filterAndRender();
       if (activeModalMovieId) {
         renderMovieComments(activeModalMovieId);
@@ -1160,6 +1194,7 @@
       isAdmin = false;
       activeMfaFactorId = null;
       document.getElementById("adminBar").classList.add("hidden");
+      syncAdminCommentFormState();
       filterAndRender();
       if (activeModalMovieId) {
         renderMovieComments(activeModalMovieId);
@@ -1286,7 +1321,7 @@
       list.appendChild(qRow);
     }
 
-    // Single Movie Quality Row (Optional so Pre-Trailer works without links)
+    // Single Movie Quality Row
     function addMovieLinkRow(labelVal = "", sizeVal = "", urlVal = "", isFirst = false) {
       const wrap = document.getElementById("movieLinkInputsWrap");
       const row = document.createElement("div");
@@ -1486,7 +1521,7 @@
       const episodeOrMovieItems = rawLinks.filter(item => item && item.url && !item.is_zip && !item.meta_rating && !item.meta_trailer);
       const screenshotUrls = rawLinks.filter(item => item && item.screenshot).map(item => item.screenshot);
 
-      document.getElementById("inScreenshots").value = screenshotUrls.join(", ");
+      document.getElementById("inScreenshots").value = screenshotUrls.join("\n");
 
       const hasSeriesData = zipItems.length > 0 || episodeOrMovieItems.some(item => item.season || item.episode);
 
@@ -1617,6 +1652,13 @@
       `;
     }
 
+    function clearMovieSlugFromUrl() {
+      if (window.location.search.includes("m=")) {
+        document.title = DEFAULT_SITE_TITLE;
+        history.replaceState(null, "", window.location.pathname);
+      }
+    }
+
     function renderCategories() {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = CATEGORIES.map(cat => {
@@ -1637,6 +1679,7 @@
     function selectCategory(cat) {
       activeCategory = cat;
       document.getElementById("sectionHeading").textContent = cat === "All" ? "Latest Releases" : cat;
+      clearMovieSlugFromUrl();
       renderCategories();
       filterAndRender();
     }
@@ -1645,6 +1688,10 @@
       const q = (document.getElementById("searchInput").value || document.getElementById("mobileSearchInput").value || "").toLowerCase().trim();
       const qual = document.getElementById("qualityFilter").value;
       const aud = document.getElementById("audioFilter").value;
+
+      if (q || qual !== "ALL" || aud !== "ALL") {
+        clearMovieSlugFromUrl();
+      }
 
       const filtered = allMovies.filter(m => {
         const movieCats = Array.isArray(m.categories) ? m.categories : [m.category || "Bollywood"];
@@ -1953,12 +2000,28 @@
       document.getElementById("modalLinks").innerHTML = zipBlockHTML + episodesBlockHTML;
     }
 
-    // ==================== USER COMMENTS & ADMIN REPLY LOGIC (DEDICATED TABLE) ====================
+    // ==================== USER COMMENTS, ADMIN BADGE & PIN LOGIC ====================
+    const ADMIN_NAME_TAG = "__ADMIN__";
+    const PINNED_REPLY_TAG = "__PINNED__";
+
+    function parseCommentMeta(c) {
+      const rawName = String(c.user_name || "Visitor");
+      const isByAdmin = rawName.startsWith(ADMIN_NAME_TAG);
+      const displayName = isByAdmin ? (rawName.slice(ADMIN_NAME_TAG.length).trim() || "Admin") : rawName;
+
+      const rawReply = String(c.admin_reply || "");
+      const isPinned = rawReply.startsWith(PINNED_REPLY_TAG);
+      const cleanReply = isPinned ? rawReply.slice(PINNED_REPLY_TAG.length).trim() : rawReply;
+
+      return { isByAdmin, displayName, isPinned, cleanReply };
+    }
+
     async function renderMovieComments(movieId) {
       const wrap = document.getElementById("commentsListWrap");
       const badge = document.getElementById("commentCountBadge");
       if (!wrap || !movieId) return;
 
+      syncAdminCommentFormState();
       wrap.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Loading comments...</p>`;
 
       const { data: comments, error } = await supabaseClient
@@ -1972,10 +2035,10 @@
         return;
       }
 
-      const list = comments || [];
-      if (badge) badge.textContent = list.length;
+      const rawList = comments || [];
+      if (badge) badge.textContent = rawList.length;
 
-      if (list.length === 0) {
+      if (rawList.length === 0) {
         wrap.innerHTML = `
           <p class="text-xs text-slate-500 text-center py-4 bg-[#07090e]/50 rounded-xl border border-white/[0.05]">
             No comments yet. Be the first to share feedback or request a quality.
@@ -1984,26 +2047,46 @@
         return;
       }
 
+      // Sort pinned comments to the top while preserving newest-first order
+      const list = [...rawList].sort((a, b) => {
+        const pinA = parseCommentMeta(a).isPinned ? 1 : 0;
+        const pinB = parseCommentMeta(b).isPinned ? 1 : 0;
+        return pinB - pinA;
+      });
+
       wrap.innerHTML = list.map(c => {
+        const { isByAdmin, displayName, isPinned, cleanReply } = parseCommentMeta(c);
         const dateLabel = c.created_at
           ? new Date(c.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
           : "";
         return `
-          <div class="rounded-xl bg-[#07090e] border border-white/[0.08] p-3.5 space-y-2.5">
+          <div class="rounded-xl bg-[#07090e] border ${isPinned ? 'border-amber-500/45 shadow-md shadow-amber-500/5' : (isByAdmin ? 'border-emerald-500/35' : 'border-white/[0.08]')} p-3.5 space-y-2.5">
+            ${isPinned ? `
+              <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-400 pb-0.5">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M16 3H8v2h1v6l-2 2v2h4v6l1 1 1-1v-6h4v-2l-2-2V5h1V3z"/></svg>
+                Pinned by Admin
+              </div>
+            ` : ''}
             <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-full bg-sky-600/20 border border-sky-500/30 text-sky-400 font-bold text-xs flex items-center justify-center uppercase">
-                  ${escapeHtml((c.user_name || "U").charAt(0))}
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-7 h-7 rounded-full ${isByAdmin ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400' : 'bg-sky-600/20 border-sky-500/30 text-sky-400'} border font-bold text-xs flex items-center justify-center uppercase shrink-0">
+                  ${escapeHtml(displayName.charAt(0))}
                 </div>
-                <div>
-                  <p class="text-xs font-bold text-white">${escapeHtml(c.user_name || "Visitor")}</p>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <p class="text-xs font-bold ${isByAdmin ? 'text-emerald-300' : 'text-white'} truncate">${escapeHtml(displayName)}</p>
+                    ${isByAdmin ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[9px] font-extrabold uppercase tracking-wider">Admin</span>` : ''}
+                  </div>
                   ${dateLabel ? `<p class="text-[10px] text-slate-500">${dateLabel}</p>` : ''}
                 </div>
               </div>
               ${isAdmin ? `
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="togglePinMovieComment('${movieId}', '${c.id}')" class="px-2 py-1 rounded-md ${isPinned ? 'bg-amber-500 text-black' : 'bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-black'} text-[10px] font-bold transition">
+                    ${isPinned ? 'Unpin' : 'Pin'}
+                  </button>
                   <button type="button" onclick="toggleAdminReplyBox('${c.id}')" class="px-2 py-1 rounded-md bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white text-[10px] font-bold transition">
-                    ${c.admin_reply ? 'Edit Reply' : 'Reply'}
+                    ${cleanReply ? 'Edit Reply' : 'Reply'}
                   </button>
                   <button type="button" onclick="deleteMovieComment('${movieId}', '${c.id}')" class="px-2 py-1 rounded-md bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white text-[10px] font-bold transition">
                     Delete
@@ -2014,18 +2097,18 @@
 
             <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed pl-9">${escapeHtml(c.comment_text)}</p>
 
-            ${c.admin_reply ? `
+            ${cleanReply ? `
               <div class="ml-9 p-2.5 rounded-lg bg-emerald-500/[0.07] border border-emerald-500/25 space-y-1">
                 <div class="flex items-center gap-1.5">
                   <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">MULTI MOVIE DOWNLOADER OFFICIAL</span>
                 </div>
-                <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(c.admin_reply)}</p>
+                <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(cleanReply)}</p>
               </div>
             ` : ''}
 
             ${isAdmin ? `
               <div id="replyBox_${c.id}" class="hidden ml-9 pt-1 flex gap-2">
-                <input id="replyInput_${c.id}" type="text" value="${escapeHtml(c.admin_reply || "")}" placeholder="Write admin reply..."
+                <input id="replyInput_${c.id}" type="text" value="${escapeHtml(cleanReply)}" placeholder="Write admin reply..."
                   class="flex-1 bg-[#0e131e] border border-white/15 focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
                 <button type="button" onclick="saveAdminCommentReply('${movieId}', '${c.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
                   Send
@@ -2055,18 +2138,24 @@
       const textEl = document.getElementById("commentUserText");
       const btn = document.getElementById("commentSubmitBtn");
 
-      const user_name = nameEl.value.trim();
+      const rawInputName = nameEl.value.trim();
       const comment_text = textEl.value.trim();
-      if (!user_name || !comment_text) return;
+      if (!rawInputName || !comment_text) return;
 
       btn.textContent = "Posting...";
       btn.disabled = true;
 
-      localStorage.setItem("mmd_comment_user", user_name);
+      if (!isAdmin) {
+        localStorage.setItem("mmd_comment_user", rawInputName);
+      }
+
+      const storedUserName = isAdmin
+        ? `${ADMIN_NAME_TAG}${rawInputName.replace(/^__ADMIN__/g, "")}`
+        : rawInputName.replace(/^__ADMIN__/g, "");
 
       const { error } = await supabaseClient
         .from('movie_comments')
-        .insert([{ movie_id: activeModalMovieId, user_name, comment_text }]);
+        .insert([{ movie_id: activeModalMovieId, user_name: storedUserName, comment_text }]);
 
       btn.textContent = "Post Comment";
       btn.disabled = false;
@@ -2080,15 +2169,61 @@
       await renderMovieComments(activeModalMovieId);
     }
 
+    async function togglePinMovieComment(movieId, commentId) {
+      if (!isAdmin) return;
+      const { data: row, error: fetchErr } = await supabaseClient
+        .from('movie_comments')
+        .select('admin_reply')
+        .eq('id', commentId)
+        .single();
+
+      if (fetchErr || !row) {
+        alert("Pin failed: " + (fetchErr ? fetchErr.message : "Comment not found"));
+        return;
+      }
+
+      const currentRaw = String(row.admin_reply || "");
+      const currentlyPinned = currentRaw.startsWith(PINNED_REPLY_TAG);
+      const cleanText = currentlyPinned ? currentRaw.slice(PINNED_REPLY_TAG.length).trim() : currentRaw.trim();
+      const nextReplyVal = currentlyPinned
+        ? (cleanText || null)
+        : (cleanText ? `${PINNED_REPLY_TAG}${cleanText}` : PINNED_REPLY_TAG);
+
+      const { error } = await supabaseClient
+        .from('movie_comments')
+        .update({ admin_reply: nextReplyVal })
+        .eq('id', commentId);
+
+      if (error) {
+        alert("Pin failed: " + error.message);
+        return;
+      }
+
+      await renderMovieComments(movieId);
+    }
+
     async function saveAdminCommentReply(movieId, commentId) {
       if (!isAdmin) return;
       const inp = document.getElementById(`replyInput_${commentId}`);
       if (!inp) return;
       const replyText = inp.value.trim();
 
+      // Preserve pinned status if this comment is currently pinned
+      const { data: existing } = await supabaseClient
+        .from('movie_comments')
+        .select('admin_reply')
+        .eq('id', commentId)
+        .single();
+
+      const wasPinned = existing && String(existing.admin_reply || "").startsWith(PINNED_REPLY_TAG);
+      let finalReply = replyText || null;
+      if (wasPinned) {
+        finalReply = replyText ? `${PINNED_REPLY_TAG}${replyText}` : PINNED_REPLY_TAG;
+      }
+
       const { error } = await supabaseClient
         .from('movie_comments')
-        .update({ admin_reply: replyText || null })
+        .update({ admin_reply: finalReply })
         .eq('id', commentId);
 
       if (error) {
@@ -2242,9 +2377,11 @@
         }).join("");
       }
 
-      const savedName = localStorage.getItem("mmd_comment_user");
-      if (savedName && document.getElementById("commentUserName")) {
-        document.getElementById("commentUserName").value = savedName;
+      if (!isAdmin) {
+        const savedName = localStorage.getItem("mmd_comment_user");
+        if (savedName && document.getElementById("commentUserName")) {
+          document.getElementById("commentUserName").value = savedName;
+        }
       }
       renderMovieComments(movie.id);
 
@@ -2318,9 +2455,8 @@
 
       if (!fromPopState && history.state && history.state.view === "modal") {
         history.back();
-      } else if (window.location.search.includes("m=")) {
-        history.replaceState(null, "", window.location.pathname);
       }
+      clearMovieSlugFromUrl();
     }
 
     function openAddModal() {
@@ -2546,9 +2682,10 @@
         }
       }
 
+      // Auto-split multiple screenshot URLs (spaces, newlines, or commas)
       const ssRaw = document.getElementById("inScreenshots").value.trim();
       if (ssRaw) {
-        ssRaw.split(",").map(s => s.trim()).filter(Boolean).forEach(screenshot => {
+        extractScreenshotUrls(ssRaw).forEach(screenshot => {
           linkEntries.push({ screenshot });
         });
       }
@@ -2600,8 +2737,20 @@
       await fetchSupabaseMovies();
     });
 
-    document.getElementById("searchInput").addEventListener("input", filterAndRender);
-    document.getElementById("mobileSearchInput").addEventListener("input", filterAndRender);
+    function syncSearchInputs(sourceEl, targetId) {
+      const target = document.getElementById(targetId);
+      if (target && target.value !== sourceEl.value) {
+        target.value = sourceEl.value;
+      }
+      filterAndRender();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function() {
+      syncSearchInputs(this, "mobileSearchInput");
+    });
+    document.getElementById("mobileSearchInput").addEventListener("input", function() {
+      syncSearchInputs(this, "searchInput");
+    });
     document.getElementById("qualityFilter").addEventListener("change", filterAndRender);
     document.getElementById("audioFilter").addEventListener("change", filterAndRender);
 
