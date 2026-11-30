@@ -614,9 +614,9 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_GO-sp2LSA4bjKWcX2f8WAQ_p9GVA6Sc';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Adsterra Smartlink + GPLinks API + TMDB API
+    // Adsterra Smartlink + Arolinks API + TMDB API
     const AD_DIRECT_LINK = "https://directyp.org/4/d9045b5a2f84f9ecfd07f8178384aea5";
-    const GPLINKS_API_TOKEN = "a0096b12cfdda7690d872b7d985e1194c55d6575";
+    const AROLINKS_API_TOKEN = "a8c07de09adfc83e7d0f54e65bbffa49afb195d5";
     const TMDB_API_KEY = "d8e419361a17edb87d99bdd4ab00744b";
     const AD_COOLDOWN_SECONDS = 0;
     const DOWNLOAD_WAIT_SECONDS = 10;
@@ -646,7 +646,7 @@
       return "";
     }
 
-        window._tmdbSearchResults = [];
+    window._tmdbSearchResults = [];
 
     // ==================== TMDB AUTO-FILL ====================
     async function autoFillFromTMDB() {
@@ -759,10 +759,10 @@
       }
     }
 
-    async function shortenWithGPLinks(longUrl) {
-      if (!GPLINKS_API_TOKEN || !longUrl || /gplinks\./i.test(longUrl)) return longUrl;
+    async function shortenWithArolinks(longUrl) {
+      if (!AROLINKS_API_TOKEN || !longUrl || /arolinks\.com/i.test(longUrl)) return longUrl;
       try {
-        const apiUrl = `https://api.gplinks.com/api?api=${GPLINKS_API_TOKEN}&url=${encodeURIComponent(longUrl)}&format=text`;
+        const apiUrl = `https://arolinks.com/api?api=${AROLINKS_API_TOKEN}&url=${encodeURIComponent(longUrl)}&format=text`;
         const res = await fetch(apiUrl);
         const shortUrl = (await res.text()).trim();
         return /^https?:\/\//i.test(shortUrl) ? shortUrl : longUrl;
@@ -889,9 +889,9 @@
       modal.classList.remove("flex");
 
       const rawUrl = linkObj.url.trim();
-      const isAlreadyShortened = /gplinks\./i.test(rawUrl);
-      const finalDownloadUrl = (GPLINKS_API_TOKEN && !isAlreadyShortened && /^https?:\/\//i.test(rawUrl))
-        ? `https://api.gplinks.com/st?api=${GPLINKS_API_TOKEN}&url=${rawUrl}`
+      const isAlreadyShortened = /arolinks\.com/i.test(rawUrl);
+      const finalDownloadUrl = (AROLINKS_API_TOKEN && !isAlreadyShortened && /^https?:\/\//i.test(rawUrl))
+        ? `https://arolinks.com/st?api=${AROLINKS_API_TOKEN}&url=${rawUrl}`
         : rawUrl;
 
       currentDirectUrl = finalDownloadUrl;
@@ -2481,7 +2481,7 @@
             const zSize = zqRow.querySelector(".zip-size").value.trim() || "Complete Pack";
             const rawZipUrl = zqRow.querySelector(".zip-url").value.trim();
             if (rawZipUrl) {
-              const url = await shortenWithGPLinks(rawZipUrl);
+              const url = await shortenWithArolinks(rawZipUrl);
               linkEntries.push({
                 is_zip: true,
                 season: zSeason,
@@ -2510,7 +2510,7 @@
               const rawUrl = qRow.querySelector(".ep-q-url").value.trim();
 
               if (rawUrl) {
-                const url = await shortenWithGPLinks(rawUrl);
+                const url = await shortenWithArolinks(rawUrl);
                 linkEntries.push({
                   season: seasonName,
                   episode: epName,
@@ -2531,7 +2531,7 @@
           const rawUrl = row.querySelector(".link-url").value.trim();
 
           if (rawUrl) {
-            const url = await shortenWithGPLinks(rawUrl);
+            const url = await shortenWithArolinks(rawUrl);
             linkEntries.push({ label, size, url });
           }
         }
