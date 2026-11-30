@@ -58,9 +58,9 @@
         <span>Admin Mode Active (2FA Verified)</span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-bold text-white transition">
+        <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-bold text-white transition whitespace-nowrap">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          Add Movie / Series
+          Add New
         </button>
         <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-[#0d111a] hover:bg-slate-800 text-slate-300 border border-white/10 transition">
           Logout
@@ -335,8 +335,24 @@
           </div>
         </div>
 
+        <!-- Pre-Trailer / Embed Stream Box (YouTube & PlayDrive) -->
+        <div id="modalTrailerSection" class="hidden mt-6 pt-5 border-t border-white/[0.08]">
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Official Trailer / Stream Preview
+            </h4>
+            <span id="trailerBadgeLabel" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25 text-[10px] font-bold uppercase tracking-wider">Preview</span>
+          </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/10 shadow-xl">
+            <iframe id="modalTrailerIframe" src="" class="w-full h-full" frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
         <!-- Download & Watch Links / Season ZIP + Episodes Selector -->
-        <div class="mt-6 pt-5 border-t border-white/[0.08]">
+        <div id="modalDownloadSection" class="mt-6 pt-5 border-t border-white/[0.08]">
           <h4 id="modalLinksHeading" class="text-sm font-bold text-white mb-3 flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -346,7 +362,7 @@
           <div id="modalLinks" class="space-y-2.5"></div>
         </div>
 
-        <!-- Built-in Online Stream Player -->
+        <!-- Built-in Online Stream Player (Direct MP4/WebM) -->
         <div id="modalPlayerBox" class="hidden mt-5 pt-4 border-t border-white/[0.08]">
           <div class="flex items-center justify-between mb-2">
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
@@ -356,6 +372,22 @@
             <button onclick="stopStreamPlayer()" class="text-xs text-slate-400 hover:text-white">Close Player</button>
           </div>
           <video id="modalVideoPlayer" controls playsinline class="w-full rounded-xl bg-black max-h-80"></video>
+        </div>
+
+        <!-- Built-in Embed Stream Player (PlayDrive /e/... & YouTube) -->
+        <div id="modalEmbedBox" class="hidden mt-5 pt-4 border-t border-white/[0.08]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              Streaming Online Player
+            </span>
+            <button onclick="stopStreamPlayer()" class="text-xs text-slate-400 hover:text-white">Close Player</button>
+          </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/10">
+            <iframe id="modalEmbedIframe" src="" class="w-full h-full" frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+            </iframe>
+          </div>
         </div>
 
         <!-- Screenshots Section -->
@@ -528,6 +560,11 @@
           <label class="block text-xs text-slate-400 mb-1">Direct Poster Image URL (Must end with .jpg / .png / .webp)</label>
           <input id="inPoster" type="url" placeholder="https://i.ibb.co/xxxxxxx/poster.jpg" class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
         </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Pre-Trailer / Embed Stream URL (YouTube or https://playdrive.vip/e/...)</label>
+          <input id="inTrailer" type="url" placeholder="https://www.youtube.com/watch?v=... or https://playdrive.vip/e/..." class="w-full bg-[#07090e] border border-white/10 rounded-xl px-3.5 py-2 text-white outline-none focus:border-sky-500" />
+          <p class="text-[10px] text-slate-500 mt-1">Leave download links blank to publish as Pre-Trailer / Coming Soon.</p>
+        </div>
 
         <!-- Complete Season ZIP Packs Section (Shown only in Web Series mode, Multi-Quality) -->
         <div id="zipSectionWrap" class="hidden space-y-2 pt-1 p-3 rounded-xl bg-amber-500/5 border border-amber-500/30">
@@ -541,7 +578,7 @@
         <!-- Single Movie Links Section (Shown only in Movie mode) -->
         <div id="movieLinksSection" class="space-y-2 pt-1">
           <div class="flex items-center justify-between">
-            <label class="block text-xs font-semibold text-slate-300">Download / Stream Links *</label>
+            <label class="block text-xs font-semibold text-slate-300">Download / Stream Links (Optional if Pre-Trailer set)</label>
             <button type="button" onclick="addMovieLinkRow()" class="text-xs font-bold text-sky-400 hover:text-sky-300">+ Add Quality</button>
           </div>
           <div id="movieLinkInputsWrap" class="space-y-2.5"></div>
@@ -550,7 +587,7 @@
         <!-- Nested Seasons & Multi-Quality Episodes Builder (Shown only in Web Series mode) -->
         <div id="seriesSeasonsSection" class="hidden space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
-            <label class="block text-xs font-bold text-slate-200">Seasons & Episodes *</label>
+            <label class="block text-xs font-bold text-slate-200">Seasons & Episodes (Optional if Pre-Trailer set)</label>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="sortSeasonCardsAuto()" class="text-[11px] font-bold bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 px-2.5 py-1 rounded-lg border border-white/10">Sort 1-2-3</button>
               <button type="button" onclick="addSeasonCard()" class="text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white px-3 py-1 rounded-lg shadow">+ Add Season</button>
@@ -594,6 +631,21 @@
         .replace(/'/g, "&#39;");
     }
 
+    function getEmbedPlayerUrl(rawUrl, autoPlay = true) {
+      const url = (rawUrl || "").trim();
+      if (!url) return "";
+
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=${autoPlay ? 1 : 0}&rel=0`;
+      }
+
+      if (/^https?:\/\//i.test(url)) {
+        return url;
+      }
+      return "";
+    }
+
     // ==================== TMDB AUTO-FILL ====================
     async function autoFillFromTMDB() {
       let query = document.getElementById("inTitle").value.trim();
@@ -626,6 +678,7 @@
             const poster = item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : "";
             const ratingVal = item.vote_average && item.vote_average > 0 ? Number(item.vote_average).toFixed(1) : "";
             const safeItem = encodeURIComponent(JSON.stringify({
+              id: item.id,
               title: name,
               date,
               overview: item.overview || "",
@@ -679,6 +732,21 @@
       }
       renderFormCategoryChips();
       document.getElementById("tmdbResultsWrap").classList.add("hidden");
+
+      // Auto-fetch official YouTube Trailer from TMDB
+      if (item.id && item.media_type) {
+        document.getElementById("inTrailer").value = "";
+        fetch(`https://api.themoviedb.org/3/${item.media_type}/${item.id}/videos?api_key=${TMDB_API_KEY}`)
+          .then(r => r.json())
+          .then(vData => {
+            const trailer = (vData.results || []).find(v => v.site === "YouTube" && v.type === "Trailer")
+                         || (vData.results || []).find(v => v.site === "YouTube");
+            if (trailer && trailer.key) {
+              document.getElementById("inTrailer").value = `https://www.youtube.com/watch?v=${trailer.key}`;
+            }
+          })
+          .catch(() => {});
+      }
     }
 
     function triggerAdCooldown() {
@@ -808,7 +876,7 @@
       if (!movie) return;
 
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
-      const downloadItems = rawLinks.filter(item => item && item.url && !item.meta_rating);
+      const downloadItems = rawLinks.filter(item => item && item.url && !item.meta_rating && !item.meta_trailer);
       const linkObj = downloadItems[linkIndex] || downloadItems[0];
       if (!linkObj) return;
 
@@ -1209,7 +1277,7 @@
       list.appendChild(qRow);
     }
 
-    // Single Movie Quality Row
+    // Single Movie Quality Row (Optional so Pre-Trailer works without links)
     function addMovieLinkRow(labelVal = "", sizeVal = "", urlVal = "", isFirst = false) {
       const wrap = document.getElementById("movieLinkInputsWrap");
       const row = document.createElement("div");
@@ -1217,7 +1285,7 @@
       row.innerHTML = `
         <input type="text" value="${escapeHtml(labelVal)}" placeholder="1080p / 720p" class="col-span-4 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-label" />
         <input type="text" value="${escapeHtml(sizeVal)}" placeholder="Size (3.43 GB)" class="col-span-3 bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-size" />
-        <input ${isFirst ? 'required' : ''} type="url" value="${escapeHtml(urlVal)}" onchange="const r=this.closest('.movie-link-row'); autoDetectLinkInfo(this, r.querySelector('.link-label'), r.querySelector('.link-size'), false)" placeholder="https://tgfilestream..." class="${isFirst ? 'col-span-5' : 'col-span-4'} bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-url" />
+        <input type="url" value="${escapeHtml(urlVal)}" onchange="const r=this.closest('.movie-link-row'); autoDetectLinkInfo(this, r.querySelector('.link-label'), r.querySelector('.link-size'), false)" placeholder="https://tgfilestream or playdrive..." class="${isFirst ? 'col-span-5' : 'col-span-4'} bg-[#07090e] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white outline-none focus:border-sky-500 link-url" />
         ${isFirst ? '' : '<button type="button" onclick="this.parentElement.remove()" class="col-span-1 rounded-lg bg-white/10 hover:bg-red-600 text-xs text-white">✕</button>'}
       `;
       wrap.appendChild(row);
@@ -1392,6 +1460,7 @@
 
       document.getElementById("inTitle").value = movie.title || "";
       document.getElementById("inRating").value = movie.rating || "";
+      document.getElementById("inTrailer").value = movie.trailer_url || "";
       selectedFormCategories = Array.isArray(movie.categories) && movie.categories.length > 0
         ? [...movie.categories]
         : [movie.category || "Bollywood"];
@@ -1405,7 +1474,7 @@
 
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
       const zipItems = rawLinks.filter(item => item && item.url && item.is_zip);
-      const episodeOrMovieItems = rawLinks.filter(item => item && item.url && !item.is_zip && !item.meta_rating);
+      const episodeOrMovieItems = rawLinks.filter(item => item && item.url && !item.is_zip && !item.meta_rating && !item.meta_trailer);
       const screenshotUrls = rawLinks.filter(item => item && item.screenshot).map(item => item.screenshot);
 
       document.getElementById("inScreenshots").value = screenshotUrls.join(", ");
@@ -1598,7 +1667,9 @@
       grid.innerHTML = filtered.map(movie => {
         const canManage = isAdmin && !String(movie.id).startsWith("sample-");
         const rawLinks = Array.isArray(movie.links) ? movie.links : [];
-        const isSeries = rawLinks.some(item => item && (item.season || item.episode || item.is_zip));
+        const dlItems = rawLinks.filter(item => item && item.url && !item.meta_rating && !item.meta_trailer);
+        const isPreTrailer = dlItems.length === 0 && Boolean(movie.trailer_url);
+        const isSeries = dlItems.some(item => item.season || item.episode || item.is_zip);
         const shortQual = (movie.quality || "1080p").split(" ")[0];
         return `
           <div onclick="openMovieModal('${movie.id}')" class="movie-card group cursor-pointer rounded-2xl overflow-hidden flex flex-col relative">
@@ -1614,10 +1685,13 @@
               <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0b0e17] via-[#0b0e17]/40 to-transparent pointer-events-none"></div>
               <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider text-white border border-white/10">
-                  ${escapeHtml(shortQual)}
+                  ${isPreTrailer ? 'TRAILER' : escapeHtml(shortQual)}
                 </span>
               </div>
-              ${isSeries ? '<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-extrabold uppercase tracking-wider shadow">Series</span>' : ''}
+              ${isPreTrailer
+                ? '<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow">Coming Soon</span>'
+                : (isSeries ? '<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-extrabold uppercase tracking-wider shadow">Series</span>' : '')
+              }
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
               <div>
@@ -1628,8 +1702,8 @@
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-white/[0.06] text-[11px] text-slate-400">
                 <span>${escapeHtml(movie.display_date || movie.year || 2026)}</span>
-                <span class="text-sky-400 font-semibold inline-flex items-center gap-1">
-                  ${isSeries ? 'Episodes' : 'Download'}
+                <span class="${isPreTrailer ? 'text-amber-400' : 'text-sky-400'} font-semibold inline-flex items-center gap-1">
+                  ${isPreTrailer ? 'Watch Trailer' : (isSeries ? 'Episodes' : 'Download')}
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </span>
               </div>
@@ -1668,7 +1742,7 @@
            onclick="openDownloadPage('${movie.id}', ${z._origIndex})"
            class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.06] border border-amber-500/30 hover:border-amber-400 transition group">
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300 truncate">${escapeHtml(z.label || '1080p ZIP')}</p>
+            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300 leading-tight">${escapeHtml(z.label || '1080p ZIP')}</p>
             <p class="text-[11px] text-slate-400 truncate">${escapeHtml(z.size || 'Complete Season Pack')}</p>
           </div>
           <span class="px-3 py-1.5 rounded-lg bg-amber-500 group-hover:bg-amber-400 text-black text-xs font-extrabold shadow shrink-0 whitespace-nowrap">
@@ -1711,7 +1785,7 @@
            onclick="openDownloadPage('${movie.id}', ${q._origIndex})"
            class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] hover:bg-white/[0.06] border border-white/10 hover:border-sky-500 transition group">
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300 truncate">${escapeHtml(q.label || '1080p HD')}</p>
+            <p class="text-sm font-bold text-amber-400 group-hover:text-amber-300 leading-tight">${escapeHtml(q.label || '1080p HD')}</p>
             <p class="text-[11px] text-slate-400 truncate">${escapeHtml(q.size || 'High-Speed Cloud')}</p>
           </div>
           <span class="px-3 py-1.5 rounded-lg bg-sky-600 group-hover:bg-sky-500 text-white text-xs font-bold shadow shrink-0 whitespace-nowrap">
@@ -1741,7 +1815,7 @@
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
       const indexedLinks = rawLinks
         .map((item, idx) => ({ ...item, _origIndex: idx }))
-        .filter(item => item && item.url && !item.meta_rating);
+        .filter(item => item && item.url && !item.meta_rating && !item.meta_trailer);
 
       const zipItems = indexedLinks.filter(item => item.is_zip);
       const episodeItems = indexedLinks.filter(item => !item.is_zip);
@@ -1794,8 +1868,7 @@
                    onclick="handleZipClick(event, '${movie.id}', '${safeZipTitle}')"
                    class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#0e131e] hover:bg-white/[0.06] border border-amber-500/35 hover:border-amber-400 transition group">
                   <div class="min-w-0 flex-1">
-                    <p class="text-xs sm:text-sm font-bold text-white leading-tight">${escapeHtml(l.label)}</p>
-
+                    <p class="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 uppercase transition leading-tight">
                       ${escapeHtml(grp.title)}
                     </p>
                     <p class="text-[11px] text-slate-400 truncate">${escapeHtml(qBadges)}</p>
@@ -1854,7 +1927,7 @@
                       ${i + 1}
                     </span>
                     <div class="min-w-0 flex-1">
-                      <p class="text-sm font-bold text-white group-hover:text-sky-400 transition truncate">${escapeHtml(grp.title)}</p>
+                      <p class="text-sm font-bold text-white group-hover:text-sky-400 transition leading-tight">${escapeHtml(grp.title)}</p>
                       <p class="text-[11px] text-slate-400 truncate">${escapeHtml(qBadges)}</p>
                     </div>
                   </div>
@@ -2064,8 +2137,23 @@
       const shareUrl = `${window.location.pathname}?m=${encodeURIComponent(shareSlug)}`;
 
       const rawLinks = Array.isArray(movie.links) ? movie.links : [];
-      const downloadItems = rawLinks.filter(item => item && item.url && !item.meta_rating);
+      const downloadItems = rawLinks.filter(item => item && item.url && !item.meta_rating && !item.meta_trailer);
       const screenshotUrls = movie.screenshots || rawLinks.filter(item => item && item.screenshot).map(item => item.screenshot);
+
+      // Handle Pre-Trailer / Embed Preview section
+      const trailerSec = document.getElementById("modalTrailerSection");
+      const trailerIframe = document.getElementById("modalTrailerIframe");
+      const trailerBadge = document.getElementById("trailerBadgeLabel");
+      const embedUrl = getEmbedPlayerUrl(movie.trailer_url, downloadItems.length === 0);
+
+      if (embedUrl) {
+        trailerSec.classList.remove("hidden");
+        trailerIframe.src = embedUrl;
+        trailerBadge.textContent = downloadItems.length === 0 ? "Coming Soon • Pre-Trailer" : "Official Trailer";
+      } else {
+        trailerIframe.src = "";
+        trailerSec.classList.add("hidden");
+      }
 
       const ssWrap = document.getElementById("modalScreenshotsWrap");
       const ssGrid = document.getElementById("modalScreenshots");
@@ -2094,6 +2182,18 @@
           ? activeSelectedSeason
           : firstSeason;
         renderSeriesEpisodes(movie.id, seasonToShow);
+      } else if (downloadItems.length === 0 && embedUrl) {
+        activeSelectedSeason = null;
+        headingEl.innerHTML = `
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Release Status — Pre-Trailer Preview
+        `;
+        document.getElementById("modalLinks").innerHTML = `
+          <div class="p-4 rounded-xl bg-[#07090e] border border-amber-500/25 text-center space-y-1">
+            <p class="text-xs sm:text-sm font-bold text-amber-400">Download Links Coming Soon</p>
+            <p class="text-xs text-slate-400">Watch the official trailer preview above. Full HD download mirrors will be updated on release (${escapeHtml(movie.display_date || movie.year || 'Soon')}).</p>
+          </div>
+        `;
       } else {
         activeSelectedSeason = null;
         headingEl.innerHTML = `
@@ -2108,16 +2208,16 @@
           : [{ label: movie.quality || "1080p Direct", size: "Direct Link", url: "#" }];
 
         document.getElementById("modalLinks").innerHTML = links.map((l, idx) => {
-          const isDirectVideo = /\.(mp4|webm)(\?|$)/i.test(l.url);
+          const canStream = /\.(mp4|webm|mkv)(\?|$)/i.test(l.url) || /\/e\/|embed|youtube\.com|youtu\.be/i.test(l.url);
           return `
             <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#07090e] border border-white/10">
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-bold text-white truncate">${escapeHtml(l.label)}</p>
+                <p class="text-xs sm:text-sm font-bold text-white leading-tight">${escapeHtml(l.label)}</p>
                 <p class="text-xs text-slate-400 truncate">${escapeHtml(l.size || 'High-Speed Cloud Mirror')}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                ${isDirectVideo ? `
-                  <button onclick="startStreamPlayer('${l.url}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow transition">
+                ${canStream ? `
+                  <button onclick="startStreamPlayer('${l.url}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition whitespace-nowrap">
                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     Watch
                   </button>` : ''}
@@ -2151,20 +2251,40 @@
 
     function startStreamPlayer(url) {
       triggerAdCooldown();
-      const box = document.getElementById("modalPlayerBox");
-      const player = document.getElementById("modalVideoPlayer");
-      box.classList.remove("hidden");
-      player.src = url;
-      player.play();
-      box.scrollIntoView({ behavior: "smooth" });
+      stopStreamPlayer();
+
+      const isDirectVideo = /\.(mp4|webm)(\?|$)/i.test(url);
+      if (isDirectVideo) {
+        const box = document.getElementById("modalPlayerBox");
+        const player = document.getElementById("modalVideoPlayer");
+        box.classList.remove("hidden");
+        player.src = url;
+        player.play();
+        box.scrollIntoView({ behavior: "smooth" });
+      } else {
+        const embedUrl = getEmbedPlayerUrl(url, true);
+        if (!embedUrl) return;
+        const embedBox = document.getElementById("modalEmbedBox");
+        const iframe = document.getElementById("modalEmbedIframe");
+        embedBox.classList.remove("hidden");
+        iframe.src = embedUrl;
+        embedBox.scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     function stopStreamPlayer() {
       const box = document.getElementById("modalPlayerBox");
       const player = document.getElementById("modalVideoPlayer");
-      player.pause();
-      player.src = "";
-      box.classList.add("hidden");
+      if (player) {
+        player.pause();
+        player.src = "";
+      }
+      if (box) box.classList.add("hidden");
+
+      const embedBox = document.getElementById("modalEmbedBox");
+      const iframe = document.getElementById("modalEmbedIframe");
+      if (iframe) iframe.src = "";
+      if (embedBox) embedBox.classList.add("hidden");
     }
 
     function zoomScreenshot(src) {
@@ -2177,6 +2297,8 @@
     function closeMovieModal(fromPopState = false) {
       closeEpQualityModal();
       stopStreamPlayer();
+      const trailerIframe = document.getElementById("modalTrailerIframe");
+      if (trailerIframe) trailerIframe.src = "";
       activeSelectedSeason = null;
       lastViewedMovieId = null;
       activeModalMovieId = null;
@@ -2197,6 +2319,7 @@
       document.getElementById("addMovieForm").reset();
       document.getElementById("editMovieId").value = "";
       document.getElementById("inRating").value = "";
+      document.getElementById("inTrailer").value = "";
       document.getElementById("inReleaseDate").value = new Date().toISOString().split("T")[0];
       document.getElementById("addModalHeading").textContent = "Publish New Movie / Series";
       document.getElementById("submitBtn").textContent = "Publish Movie";
@@ -2281,6 +2404,7 @@
             const catList = rawCatStr.split(",").map(s => s.trim()).filter(Boolean);
             const linksArr = Array.isArray(row.download_links) ? row.download_links : [];
             const metaRatingItem = linksArr.find(item => item && item.meta_rating);
+            const metaTrailerItem = linksArr.find(item => item && item.meta_trailer);
             return {
               id: row.id,
               slug: row.slug || String(row.id),
@@ -2290,6 +2414,7 @@
               display_date: formatDisplayDate(relDate, yr),
               pin_order: !isNaN(pinRaw) && pinRaw > 0 ? pinRaw : null,
               rating: metaRatingItem ? metaRatingItem.meta_rating : "",
+              trailer_url: metaTrailerItem ? metaTrailerItem.meta_trailer : "",
               category: catList[0] || "Bollywood",
               categories: catList,
               quality: row.quality || "1080p",
@@ -2325,6 +2450,7 @@
 
       const title = document.getElementById("inTitle").value.trim();
       const ratingVal = document.getElementById("inRating").value.trim();
+      const trailerVal = document.getElementById("inTrailer").value.trim();
       const category = selectedFormCategories.length > 0 ? selectedFormCategories.join(", ") : "Bollywood";
       const release_date = document.getElementById("inReleaseDate").value;
       const year = release_date ? parseInt(release_date.slice(0, 4), 10) : 2026;
@@ -2339,6 +2465,9 @@
 
       if (ratingVal) {
         linkEntries.push({ meta_rating: ratingVal });
+      }
+      if (trailerVal) {
+        linkEntries.push({ meta_trailer: trailerVal });
       }
 
       if (formContentType === "series") {
