@@ -16,7 +16,7 @@ export async function onRequestPost(context) {
   try {
     const update = await context.request.json();
 
-    // 1. Auto-approve join request + Welcome DM
+    // 1. Auto-approve join request + English Welcome DM
     if (update.chat_join_request) {
       const chatId = update.chat_join_request.chat.id;
       const userId = update.chat_join_request.from.id;
@@ -26,7 +26,7 @@ export async function onRequestPost(context) {
 
       await tgApi("sendMessage", {
         chat_id: userId,
-        text: `Welcome ${firstName}! 🎬\n\nSob latest Bollywood, South Hindi Dubbed, Bengali & Hollywood HD movies direct download korte niche click korun 👇\n\n💡 *Tip:* Kono movie khujte chaile ekhanei movie-r naam likhe pathan!`,
+        text: `Welcome ${firstName}! 🎬\n\nClick below to download all the latest Bollywood, South Hindi Dubbed, Bengali & Hollywood HD movies directly 👇\n\n💡 *Tip:* Type any movie name right here to search or request it!`,
         parse_mode: "Markdown",
         reply_markup: {
           inline_keyboard: [[{ text: "🎬 Open Movie Website", url: SITE_URL }]]
@@ -45,7 +45,7 @@ export async function onRequestPost(context) {
       if (text === "/start") {
         await tgApi("sendMessage", {
           chat_id: chatId,
-          text: "🍿 *Welcome to Multi Movie Downloader!*\n\nJekono movie khujte ba request korte niche *movie-r naam* likhe pathan (jemon: `Ramayana` ba `Dhurandhar`), othoba website visit korun 👇",
+          text: "🍿 *Welcome to Multi Movie Downloader!*\n\nSend me any *movie name* to search or request it (e.g., `Ramayana` or `Dhurandhar`), or visit our website below 👇",
           parse_mode: "Markdown",
           reply_markup: {
             inline_keyboard: [[{ text: "🌐 Browse All Movies", url: SITE_URL }]]
@@ -76,7 +76,7 @@ export async function onRequestPost(context) {
         // Movie found -> send poster + direct link
         for (const m of movies) {
           const movieLink = `${SITE_URL}/?m=${encodeURIComponent(m.slug)}`;
-          const caption = `🎬 *${m.title}*\n🎞 Quality: ${m.quality || "HD"}\n\n👇 Niche click kore direct download korun:`;
+          const caption = `🎬 *${m.title}*\n🎞 Quality: ${m.quality || "HD"}\n\n👇 Click below for direct download:`;
           const markup = {
             inline_keyboard: [[{ text: "📥 Download Now", url: movieLink }]]
           };
@@ -111,7 +111,7 @@ export async function onRequestPost(context) {
         // Movie not found -> notify user & forward request to Admin
         await tgApi("sendMessage", {
           chat_id: chatId,
-          text: `❌ *"${text}"* ekhono upload hoyni.\n\n✅ Tomar request-ta Admin-er kache pathano hoyeche! Upload holei channel-e peye jabe.`,
+          text: `❌ *"${text}"* is not available yet.\n\n✅ Your request has been sent to the Admin! It will be uploaded soon.`,
           parse_mode: "Markdown",
           reply_markup: {
             inline_keyboard: [[{ text: "🌐 Check Other Movies", url: SITE_URL }]]
