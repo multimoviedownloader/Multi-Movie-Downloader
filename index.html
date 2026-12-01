@@ -1016,7 +1016,7 @@
       });
     }
 
-    window.addEventListener("popstate", () => {
+        window.addEventListener("popstate", () => {
       const dlView = document.getElementById("downloadPageView");
       const movieModal = document.getElementById("movieModal");
       const epQModal = document.getElementById("epQualityModal");
@@ -1027,8 +1027,15 @@
         exitDownloadPage(true);
       } else if (movieModal && !movieModal.classList.contains("hidden")) {
         closeMovieModal(true);
+      } else if (
+        document.getElementById("searchInput").value.trim() ||
+        document.getElementById("mobileSearchInput").value.trim() ||
+        activeCategory !== "All"
+      ) {
+        resetFilters();
       }
     });
+
 
     // ==================== ADMIN & 2FA SECURITY LOGIC ====================
     let logoTapCount = 0;
@@ -2520,14 +2527,18 @@
     }
 
     // ==================== URL SEARCH (?q=...) & DIRECT MOVIE (?m=slug) ====================
-    function applyUrlSearchParam() {
+        function applyUrlSearchParam() {
       const params = new URLSearchParams(window.location.search);
       const query = params.get("q") || params.get("search");
       if (query) {
+        // Push a clean home history entry behind the search URL so pressing Back returns to Home
+        history.replaceState({ view: "home" }, "", window.location.pathname);
+        history.pushState({ view: "search", q: query }, "", `?q=${encodeURIComponent(query)}`);
         document.getElementById("searchInput").value = query;
         document.getElementById("mobileSearchInput").value = query;
       }
     }
+
 
     function openMovieFromUrlParam() {
       const params = new URLSearchParams(window.location.search);
