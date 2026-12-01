@@ -1729,9 +1729,11 @@
         const shortQual = (movie.quality || "1080p").split(" ")[0];
         return `
           <div onclick="openMovieModal('${movie.id}')" class="movie-card group cursor-pointer rounded-2xl overflow-hidden flex flex-col relative">
-            ${canManage ? `
-              <div class="absolute top-2 right-2 z-20 flex gap-1.5">
+                        ${canManage ? `
+              <div class="absolute top-2 right-2 z-20 flex flex-wrap justify-end gap-1">
+                <span class="px-2 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold shadow">👁 ${movie.views || 0}</span>
                 <button onclick="quickPinMovie(event, '${movie.id}')" class="px-2 py-1 rounded-md ${movie.pin_order ? 'bg-amber-500 text-black' : 'bg-black/80 text-white border border-white/15'} text-[10px] font-bold shadow">Pin${movie.pin_order ? ' #' + movie.pin_order : ''}</button>
+
                 <button onclick="openEditModal(event, '${movie.id}')" class="px-2 py-1 rounded-md bg-sky-600 hover:bg-sky-500 text-[10px] font-bold text-white shadow">Edit</button>
                 <button onclick="deleteMovie(event, '${movie.id}')" class="px-2 py-1 rounded-md bg-red-600 hover:bg-red-500 text-[10px] font-bold text-white shadow">Del</button>
               </div>
@@ -2259,6 +2261,14 @@
       }
       activeModalMovieId = movie.id;
 
+            const viewedKey = `mmd_viewed_${movie.id}`;
+      if (!isAdmin && !sessionStorage.getItem(viewedKey) && !String(movie.id).startsWith("sample-")) {
+        sessionStorage.setItem(viewedKey, "1");
+        movie.views = (movie.views || 0) + 1;
+        supabaseClient.rpc('increment_movie_views', { movie_uuid: movie.id }).then(() => {});
+      }
+      
+
       document.getElementById("modalPoster").innerHTML = generatePosterSVG(movie);
       document.getElementById("modalCategory").textContent = (movie.categories || [movie.category || "Movie"]).join(" • ");
       document.getElementById("modalYear").textContent = movie.display_date || movie.year || "2026";
@@ -2566,6 +2576,7 @@
               audio: Array.isArray(row.genre) && row.genre[1] ? row.genre[1] : "Dual Audio",
               poster_url: row.poster_url,
               desc: row.description,
+              views: Number(row.views || 0),
               links: linksArr
             };
           });
